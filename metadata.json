@@ -1,0 +1,6 @@
+{
+  "name": "〆VIP FAHIM〆 AI STUDIO",
+  "description": "All-in-one AI studio with 3D AI orb, real FFmpeg video editing, sharp image processing, AI coding & ZIP builder, voice assistant, and Gemini + OpenAI task execution.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
