@@ -10,8 +10,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 WORKDIR /app
 
-COPY package*.json ./
-RUN npm ci
+# Copy package manifests (works without package-lock.json)
+COPY package.json package-lock.json* ./
+RUN npm install --no-audit --no-fund --legacy-peer-deps
 
 COPY . .
 RUN npm run build
@@ -21,4 +22,4 @@ ENV PORT=3000
 
 EXPOSE 3000
 
-CMD ["npx", "tsx", "server.ts"]
+CMD ["./node_modules/.bin/tsx", "server.ts"]
